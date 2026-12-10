@@ -458,6 +458,8 @@
     }).join('');
 
     var strip = '';
+    // when "Now" sits next to "Launch", drop the launch tag below the strip so they don't collide
+    var tagBelow = state !== 'completed' && cw > 0 && Math.abs(cw - PLAN.launchWeek) === 1;
     for (var n = 1; n <= W; n++) {
       var ws = weekStatus(n);
       var wk = PLAN.weeks[n - 1];
@@ -466,10 +468,10 @@
       var tag = '';
       if (isNow && n === PLAN.launchWeek) tag = '<span class="wcell__tag wcell__tag--launch">Launch week</span>';
       else if (isNow) tag = '<span class="wcell__tag wcell__tag--now">Now</span>';
-      else if (n === PLAN.launchWeek) tag = '<span class="wcell__tag wcell__tag--launch">Launch</span>';
+      else if (n === PLAN.launchWeek) tag = '<span class="wcell__tag wcell__tag--launch' + (tagBelow ? ' wcell__tag--below' : '') + '">Launch</span>';
       var tipText = 'Week ' + n + ' · ' + wk.title + ' · ' + STATUS[ws].label + ' · ' + doneN + '/' + wk.tasks.length + ' tasks done' + (kickoff ? ' · ' + weekDates(n) : '');
       strip += '<div class="wcell wcell--' + ws + (isNow ? ' wcell--now' : '') + '" tabindex="0" role="img" aria-label="' + esc(tipText) + '" data-tip="' + esc(tipText) + '">' +
-        tag + (ws === 'upcoming' ? '' : icon(STATUS[ws].icon)) + '<span>W' + n + '</span></div>';
+        tag + (ws === 'upcoming' ? '' : icon(STATUS[ws].icon)) + '<span><span class="wcell__w">W</span>' + n + '</span></div>';
     }
 
     var msList = PLAN.milestones.map(function (m) {
@@ -493,7 +495,7 @@
       '<div class="status-grid">' +
       '<section class="panel"><p class="panel__title">' + icon('chart') + 'Progress by phase</p>' +
       '<ul class="mlist">' + phaseRows + '</ul>' +
-      '<div class="wstrip" aria-label="Week-by-week status">' + strip + '</div>' +
+      '<div class="wstrip' + (tagBelow ? ' wstrip--tag-below' : '') + '" aria-label="Week-by-week status">' + strip + '</div>' +
       '<div class="wstrip-legend">' + chip('done') + chip('progress') + chip('blocked') + chip('upcoming') + '</div>' +
       '</section>' +
       '<section class="panel"><p class="panel__title">' + icon('chart') + 'Launch numbers</p>' + metrics + '</section>' +
