@@ -63,7 +63,7 @@ window.PROJECT_STATUS = {
       ],
       next: [
         "Walk-through call to answer questions",
-        "Sign-off, first payment and kickoff call"
+        "Sign-off and kickoff call"
       ],
       needFromYou: [
         "Review the proposal and share any changes",
